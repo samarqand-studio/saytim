@@ -1,0 +1,703 @@
+    <!DOCTYPE html>
+    <html lang="uz" class="dark scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Samarqand Digital Studio — Shaxsiy Portfolio & Veb-Studiya</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <script>
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: { studio: { dark: '#0b0f19', cardDark: '#111827', borderDark: '#1f2937' } }
+                    }
+                }
+            }
+        </script>
+        <style>
+            html, body { max-width: 100%; overflow-x: hidden; }
+            .hero-gradient { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% auto; animation: shine 5s linear infinite; }
+            @keyframes shine { to { background-position: 200% center; } }
+            .blob-glow { filter: blur(80px); opacity: 0.25; pointer-events: none; }
+            input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #3b82f6; cursor: pointer; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(59,130,246,.5); }
+        </style>
+    </head>
+    <body class="bg-slate-50 dark:bg-studio-dark text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 overflow-x-hidden w-full">
+
+        <!-- Fon nurlari -->
+        <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+            <div class="absolute -top-24 -left-24 w-64 sm:w-96 h-64 sm:h-96 bg-blue-500 rounded-full blob-glow"></div>
+            <div class="absolute top-1/3 -right-24 w-64 sm:w-96 h-64 sm:h-96 bg-purple-600 rounded-full blob-glow"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-studio-dark/80 border-b border-slate-200/70 dark:border-slate-800/70 w-full">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20 gap-2">
+                <a href="#" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-solid fa-code text-base sm:text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                        <span class="font-bold text-base sm:text-lg tracking-tight block leading-none truncate">Samarqand</span>
+                        <span class="text-[10px] sm:text-xs font-medium text-blue-600 dark:text-blue-400 tracking-wider uppercase block truncate">Digital Studio</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+                    <a href="#xizmatlar" class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors">Xizmatlar</a>
+                    <a href="#loyihalar" class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors">Loyihalar</a>
+                    <a href="#narx-hisoblagich" class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors">Narx hisoblagich</a>
+                    <a href="#ai-buyurtma" class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors">AI Buyurtma</a>
+                    <a href="#boglanish" class="text-slate-600 dark:text-slate-300 hover:text-blue-500 transition-colors">Bog'lanish</a>
+                </nav>
+
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                    <button onclick="openPaymentModal()" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <span class="hidden xs:inline sm:inline">To'lov</span><span class="hidden sm:inline"> qilish</span>
+                    </button>
+                    <button onclick="toggleTheme()" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0">
+                        <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+                    </button>
+                    <a href="#boglanish" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md transition-all whitespace-nowrap">
+                        <span>Buyurtma berish</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 sm:p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 shrink-0">
+                        <i class="fa-solid fa-bars text-base sm:text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-studio-dark px-4 py-4 space-y-2">
+                <a href="#xizmatlar" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Xizmatlar</a>
+                <a href="#loyihalar" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Loyihalar</a>
+                <a href="#narx-hisoblagich" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Narx hisoblagich</a>
+                <a href="#ai-buyurtma" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">AI Buyurtma Yordamchisi</a>
+                <button onclick="toggleMobileMenu(); openPaymentModal();" class="w-full text-left px-4 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-500 font-semibold">To'lov qilish (Karta orqali)</button>
+                <a href="#boglanish" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-blue-600 text-white text-center font-semibold">Buyurtma berish</a>
+            </div>
+        </header>
+
+        <main class="relative z-10">
+            <!-- 1. HERO -->
+            <section class="pt-14 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+                <div class="max-w-4xl mx-auto">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs sm:text-sm font-medium mb-6">
+                        <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500"></span></span>
+                        <span>Yangi loyihalar uchun buyurtmalar qabul qilamiz</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                        Zamonaviy veb-saytlar va <span class="hero-gradient">raqamli yechimlar</span> yaratamiz
+                    </h1>
+                    <p class="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                        Biznesingizni onlayn rivojlantirish uchun tezkor veb-saytlar, UI/UX dizaynlar, mobil ilovalar va aqlli Telegram botlarni professional darajada ishlab chiqamiz.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                        <a href="#narx-hisoblagich" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-xl transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-calculator"></i><span>Loyiha narxini hisoblash</span>
+                        </a>
+                        <a href="#loyihalar" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-layer-group text-blue-500"></i><span>Ishlarimizni ko'rish</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                        <div class="p-6 rounded-2xl bg-white/80 dark:bg-studio-cardDark/80 border border-slate-200/80 dark:border-studio-borderDark">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-blue-500 mb-1"><span class="counter" data-target="85">0</span>+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Muvaffaqiyatli loyihalar</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-white/80 dark:bg-studio-cardDark/80 border border-slate-200/80 dark:border-studio-borderDark">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-purple-500 mb-1"><span class="counter" data-target="60">0</span>+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Mamnun mijozlar</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-white/80 dark:bg-studio-cardDark/80 border border-slate-200/80 dark:border-studio-borderDark">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-500 mb-1"><span class="counter" data-target="4">0</span>+ yil</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Tajriba va sifat</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-white/80 dark:bg-studio-cardDark/80 border border-slate-200/80 dark:border-studio-borderDark">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-amber-500 mb-1"><span class="counter" data-target="99">0</span>%</div>
+                            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">O'z vaqtida topshirish</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. XIZMATLAR -->
+            <section id="xizmatlar" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-sm font-semibold uppercase tracking-wider text-blue-500">Bizning yo'nalishlar</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Xizmatlarimiz</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Har bir loyihaga individual yondashamiz va zamonaviy texnologiyalar asosida mukammal natija taqdim etamiz.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group p-7 rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark hover:border-blue-500/50 transition-all hover:-translate-y-1.5 shadow-sm">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Veb-dasturlash</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Landing page, korporativ saytlar, onlayn do'konlar va CRM tizimlarini tezkor hamda xavfsiz yaratish.</p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+                            <li><i class="fa-solid fa-check text-blue-500 mr-1.5"></i>Barcha qurilmalarga moslashuvchan</li>
+                            <li><i class="fa-solid fa-check text-blue-500 mr-1.5"></i>Yuqori yuklanish tezligi</li>
+                        </ul>
+                    </div>
+                    <div class="group p-7 rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark hover:border-purple-500/50 transition-all hover:-translate-y-1.5 shadow-sm">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all"><i class="fa-solid fa-pen-nib"></i></div>
+                        <h3 class="text-xl font-bold mb-3">UI/UX Dizayn</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Foydalanuvchilar uchun qulay, intuitiv va estetik jihatdan mukammal veb hamda mobil interfeyslar.</p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+                            <li><i class="fa-solid fa-check text-purple-500 mr-1.5"></i>Interaktiv prototiplar</li>
+                            <li><i class="fa-solid fa-check text-purple-500 mr-1.5"></i>Zamonaviy dizayn tizimi</li>
+                        </ul>
+                    </div>
+                    <div class="group p-7 rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark hover:border-emerald-500/50 transition-all hover:-translate-y-1.5 shadow-sm">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Mobil Ilovalar</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Android va iOS platformalari uchun bir vaqtda ishlaydigan kross-platforma mobil ilovalarni ishlab chiqish.</p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+                            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Play Market va App Storega joylash</li>
+                            <li><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Push-bildirishnomalar tizimi</li>
+                        </ul>
+                    </div>
+                    <div class="group p-7 rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark hover:border-sky-500/50 transition-all hover:-translate-y-1.5 shadow-sm">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-2xl mb-6 group-hover:bg-sky-500 group-hover:text-white transition-all"><i class="fa-brands fa-telegram"></i></div>
+                        <h3 class="text-xl font-bold mb-3">Telegram Botlar</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Savdo botlari, Web App (Mini App) ilovalar, Payme va Click ulangan avtomatlashtirilgan botlar.</p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+                            <li><i class="fa-solid fa-check text-sky-500 mr-1.5"></i>Payme / Click integratsiyasi</li>
+                            <li><i class="fa-solid fa-check text-sky-500 mr-1.5"></i>Qulay boshqaruv paneli</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. LOYIHALAR -->
+            <section id="loyihalar" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-sm font-semibold uppercase tracking-wider text-blue-500">Portfolio</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Saralangan loyihalar</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterProjects('all', this)" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm">Barchasi</button>
+                        <button onclick="filterProjects('web', this)" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-slate-800">Veb-saytlar</button>
+                        <button onclick="filterProjects('design', this)" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-slate-800">Dizayn</button>
+                        <button onclick="filterProjects('bot', this)" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-slate-800">Botlar</button>
+                    </div>
+                </div>
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </section>
+
+            <!-- 4. NARX HISOBLAGICH -->
+            <section id="narx-hisoblagich" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+                <div class="rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark p-6 sm:p-10 md:p-12 shadow-xl">
+                    <div class="max-w-2xl mb-10">
+                        <span class="text-sm font-semibold uppercase tracking-wider text-blue-500">Onlayn kalkulyator</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-3">Loyiha narxini hisoblang</h2>
+                        <p class="text-slate-600 dark:text-slate-400">O'zingizga kerakli parametrlarni tanlang va loyihaning taxminiy qiymati hamda tayyor bo'lish muddatini darhol bilib oling.</p>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 space-y-8">
+                            <div>
+                                <label class="block text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">1. Loyiha turini tanlang</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <button type="button" onclick="selectProjectType(150, 5, this)" class="type-card text-left p-4 rounded-2xl border-2 border-blue-600 bg-blue-500/5 transition-all">
+                                        <div class="font-bold text-base">Landing Page</div><div class="text-xs text-slate-400 mt-1">Bir sahifali sotuvchi sayt</div>
+                                    </button>
+                                    <button type="button" onclick="selectProjectType(300, 10, this)" class="type-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 transition-all">
+                                        <div class="font-bold text-base">Korporativ Sayt</div><div class="text-xs text-slate-400 mt-1">Kompaniya va xizmatlar uchun</div>
+                                    </button>
+                                    <button type="button" onclick="selectProjectType(550, 18, this)" class="type-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 transition-all">
+                                        <div class="font-bold text-base">Internet Do'kon</div><div class="text-xs text-slate-400 mt-1">Savat va onlayn to'lovlar bilan</div>
+                                    </button>
+                                    <button type="button" onclick="selectProjectType(200, 7, this)" class="type-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 transition-all">
+                                        <div class="font-bold text-base">Telegram Bot / WebApp</div><div class="text-xs text-slate-400 mt-1">Avtomatlashtirilgan savdo boti</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <label for="pagesRange" class="text-sm font-bold uppercase tracking-wider text-slate-400">2. Sahifalar / Bo'limlar soni</label>
+                                    <span class="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-500 font-bold text-sm"><span id="pagesCountLabel">3</span> ta sahifa</span>
+                                </div>
+                                <input type="range" id="pagesRange" min="1" max="20" value="3" oninput="calculatePrice()" class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-xs text-slate-400 mt-2"><span>1 sahifa</span><span>10 sahifa</span><span>20 sahifa</span></div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold uppercase tracking-wider text-slate-400 mb-3">3. Qo'shimcha imkoniyatlar</label>
+                                <div class="space-y-2.5">
+                                    <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-800 cursor-pointer">
+                                        <span class="flex items-center gap-3 text-sm font-medium"><input type="checkbox" id="optAdmin" onchange="calculatePrice()" class="w-4 h-4 accent-blue-600">Admin boshqaruv paneli</span>
+                                        <span class="text-xs font-bold text-blue-500">+$100</span>
+                                    </label>
+                                    <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-800 cursor-pointer">
+                                        <span class="flex items-center gap-3 text-sm font-medium"><input type="checkbox" id="optSeo" onchange="calculatePrice()" class="w-4 h-4 accent-blue-600">SEO optimallashtirish (Google/Yandex)</span>
+                                        <span class="text-xs font-bold text-blue-500">+$70</span>
+                                    </label>
+                                    <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-800 cursor-pointer">
+                                        <span class="flex items-center gap-3 text-sm font-medium"><input type="checkbox" id="optTelegram" onchange="calculatePrice()" class="w-4 h-4 accent-blue-600">Telegram bildirishnoma / Bot integratsiya</span>
+                                        <span class="text-xs font-bold text-blue-500">+$60</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 p-6 sm:p-7 rounded-3xl bg-slate-900 text-white border border-slate-800 space-y-5 shadow-lg">
+                            <div class="text-xs font-bold uppercase tracking-wider text-blue-400">Taxminiy hisob-kitob</div>
+                            <div>
+                                <div id="totalUsd" class="text-4xl sm:text-5xl font-extrabold">$180</div>
+                                <div id="totalUzs" class="text-sm text-slate-300 mt-1">≈ 2 304 000 so'm</div>
+                            </div>
+                            <div class="space-y-2.5 pt-4 border-t border-slate-800 text-sm">
+                                <div class="flex justify-between text-slate-300"><span>Loyiha turi:</span><span id="summaryType" class="font-semibold text-white">Landing Page</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Tayyorlanish muddati:</span><span id="summaryDays" class="font-semibold text-white">5 ish kuni</span></div>
+                            </div>
+                            <div class="space-y-2.5 pt-2">
+                                <button type="button" onclick="applyCalcToOrderForm()" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all">Ushbu narx bilan buyurtma berish</button>
+                                <button type="button" onclick="openPaymentModal(true)" class="w-full py-3.5 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-semibold text-sm flex items-center justify-center gap-2">
+                                    <i class="fa-regular fa-credit-card"></i><span>Karta orqali oldindan to'lov</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. AI BUYURTMA YORDAMCHISI (HAMMA UCHUN PULLIK) -->
+            <section id="ai-buyurtma" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-24">
+                <div class="rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark p-6 sm:p-10 shadow-xl">
+                    <div class="mb-8">
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-500/10 text-purple-500"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Avtomatik Loyiha Tayyorlash</span></span>
+                        <h2 class="text-3xl sm:text-4xl font-bold mt-3">AI Buyurtma Yordamchisi</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1.5">Buyurtma nima haqidaligini yozing — loyiha rejasini, narx tavsiyasini va tayyor dastlabki kodni jonli ko'rinishi bilan yaratib beramiz.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <button type="button" onclick="fillAiOrderExample('Samarqandda milliy taomlar oshxonasi uchun menyu, yetkazib berish va stol band qilish sayti kerak.')" class="text-xs px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-500/15 font-medium">🍽️ Oshxona sayti buyurtmasi</button>
+                        <button type="button" onclick="fillAiOrderExample('Kiyim-kechak do\'koni uchun savat, chegirma va Telegram botga buyurtma yuboradigan sayt kerak.')" class="text-xs px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-500/15 font-medium">🛍️ Onlayn do'kon buyurtmasi</button>
+                        <button type="button" onclick="fillAiOrderExample('IT o\'quv markazi uchun kurslar ro\'yxati, o\'qituvchilar va ro\'yxatdan o\'tish formasi kerak.')" class="text-xs px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-500/15 font-medium">🎓 O'quv markazi sayti</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 space-y-4">
+                            <div id="aiPaymentStatusBanner" class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                <div>
+                                    <div id="aiPaymentStatusText" class="font-bold flex items-center gap-1.5 mb-0.5"><i class="fa-solid fa-lock text-amber-500"></i><span>AI Buyurtma — Pullik (To'lov kutilmoqda)</span></div>
+                                    <span id="aiPaymentStatusSub">Avval karta orqali to'lov qiling va "Pulni o'tkazdim" tugmasini bosing.</span>
+                                </div>
+                                <button type="button" onclick="openPaymentModal(true)" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0 text-center">To'lov qilish</button>
+                            </div>
+
+                            <div>
+                                <label for="aiOrderPrompt" class="block text-sm font-semibold mb-2">Buyurtma tafsiloti</label>
+                                <textarea id="aiOrderPrompt" rows="5" placeholder="Masalan: Mijozga kofe va desertlar sotadigan sayt, narx kalkulyatori va buyurtma formasi kerak..." class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-purple-500 text-sm"></textarea>
+                            </div>
+
+                            <button type="button" id="aiBuildOrderBtn" onclick="generateAiOrderFulfillment()" class="w-full py-3.5 sm:py-4 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-bold text-xs sm:text-base shadow-lg flex items-center justify-center gap-2 text-center">
+                                <i class="fa-solid fa-lock shrink-0"></i><span>Buyurtmani AI orqali tayyorlash (To'lovdan so'ng)</span>
+                            </button>
+                        </div>
+
+                        <div class="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-800 p-4 sm:p-6 min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+                                <span class="text-xs sm:text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-file-code text-purple-500"></i><span>Tayyor loyiha rejasi va kodi</span></span>
+                                <button type="button" onclick="copyGeneratedOrderCode()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5">
+                                    <i class="fa-regular fa-copy"></i><span id="copyAiCodeBtnText">Kodni nusxalash</span>
+                                </button>
+                            </div>
+
+                            <div id="aiOrderSummaryBox" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 p-3.5 rounded-xl bg-white dark:bg-studio-cardDark border border-slate-200/70 dark:border-slate-800 break-words">
+                                Buyurtma matnini kiriting va <strong>"Buyurtmani AI orqali tayyorlash"</strong> tugmasini bosing — tayyor boshlang'ich kod va jonli ko'rinish chiqadi.
+                            </div>
+
+                            <pre class="rounded-xl bg-slate-900 text-slate-100 p-3 sm:p-4 text-xs font-mono overflow-x-auto max-h-64 w-full"><code id="aiGeneratedCodeBlock">&lt;!-- Tayyor kod shu yerda paydo bo'ladi --&gt;</code></pre>
+
+                            <div class="mt-5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 w-full">
+                                <div class="px-3 sm:px-4 py-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-1 text-xs font-bold">
+                                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>Tayyorlangan sayt ko'rinishi</span>
+                                    <span class="text-[11px] font-normal text-slate-400">Mobil / Desktop mos</span>
+                                </div>
+                                <iframe id="aiLivePreviewFrame" title="Tayyorlangan buyurtma sayti" class="w-full h-64 sm:h-80 bg-slate-950 border-0 block"></iframe>
+                            </div>
+
+                            <div class="mt-4 flex flex-col sm:flex-row justify-between gap-2.5">
+                                <button type="button" onclick="sendAiOrderToContactForm()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold text-center">Buyurtma formasiga o'tkazish</button>
+                                <button type="button" onclick="openPaymentModal(true)" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600/15 text-emerald-500 border border-emerald-500/30 text-xs font-bold text-center">To'lov oynasini ochish</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. BOG'LANISH -->
+            <section id="boglanish" class="py-24 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-sm font-semibold uppercase tracking-wider text-blue-500">Bog'lanish</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold leading-tight">Loyihangizni bugunoq muhokama qilamiz!</h2>
+                        <p class="text-slate-600 dark:text-slate-400">G'oyangiz bormi yoki biznesingizni raqamlashtirmoqchimisiz? Xabar qoldiring — 30 daqiqa ichida bog'lanamiz.</p>
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl"><i class="fa-solid fa-phone"></i></div>
+                                <div><div class="text-xs text-slate-400">Telefon raqam</div><div class="font-bold">+998 (90) 123-45-67</div></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark">
+                <div class="p-4 sm:p-6 space-y-5">
+                    <div class="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800 text-white shadow-xl">
+                        <div class="flex justify-between mb-5"><span class="text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-white/15">UZCARD / HUMO</span><i class="fa-solid fa-wifi rotate-90 text-white/70"></i></div>
+                        <div class="mb-4"><div class="text-[11px] uppercase text-blue-200 mb-1">Karta raqami</div><div id="displayCardNumber" class="font-mono text-lg sm:text-2xl font-bold tracking-wider sm:tracking-widest break-all">8600 0000 0000 0000</div></div>
+                        <div class="flex flex-wrap items-end justify-between gap-2">
+                            <div><div class="text-[10px] uppercase text-blue-200">Karta egasi</div><div id="displayCardHolder" class="font-semibold text-xs sm:text-sm uppercase">FARIZJON NORMURODOV</div></div>
+                            <button type="button" onclick="copyCardNumber()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold flex items-center gap-1.5 shrink-0"><i class="fa-regular fa-copy"></i><span id="copyCardBtnText">Nusxalash</span></button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="contactForm" onsubmit="handleOrderSubmit(event)" class="p-7 sm:p-10 rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark shadow-xl space-y-5">
+                            <h3 class="text-2xl font-bold mb-2">Ariza qoldirish</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div><label class="block text-sm font-medium mb-2">Ismingiz *</label><input type="text" id="clientName" required placeholder="Masalan: Sardor" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500"></div>
+                                <div><label class="block text-sm font-medium mb-2">Telefon yoki Telegram *</label><input type="text" id="clientPhone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500"></div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Xizmat turi</label>
+                                <select id="clientService" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500">
+                                    <option>Veb-sayt yaratish</option><option>UI/UX Dizayn</option><option>Mobil ilova</option><option>Telegram Bot</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-sm font-medium mb-2">Loyiha haqida qisqacha</label><textarea id="clientMessage" rows="4" placeholder="Qanday sayt yoki tizim kerakligini yozing..." class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-blue-500"></textarea></div>
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold shadow-lg">Xabarni yuborish</button>
+                            <div id="postOrderPaymentBanner" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <span class="text-sm text-emerald-500 font-medium"><i class="fa-solid fa-circle-check mr-1.5"></i>Arizangiz qabul qilindi! Hoziroq to'lov qilishingiz mumkin:</span>
+                                <button type="button" onclick="openPaymentModal(true)" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">To'lov qilish</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-slate-200 dark:border-slate-800/80 py-10 px-4 sm:px-6 lg:px-8 mt-10">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm"><i class="fa-solid fa-code"></i></div><span class="font-bold">Samarqand Digital Studio</span></div>
+                <p class="text-sm text-slate-400">&copy; 2026 Samarqand Digital Studio. Barcha huquqlar himoyalangan.</p>
+                <div class="flex items-center gap-4 text-slate-400">
+                    <a href="https://t.me/Farizjon_001" target="_blank" rel="noopener noreferrer" class="hover:text-blue-500"><i class="fa-brands fa-telegram text-xl"></i></a>
+                    <a href="#" class="hover:text-pink-500"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="hover:text-blue-600"><i class="fa-brands fa-github text-xl"></i></a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- LOYIHA MODALI -->
+        <div id="projectModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="closeModal('projectModal', event)">
+            <div class="bg-white dark:bg-studio-cardDark rounded-3xl max-w-2xl w-full overflow-hidden border border-slate-200 dark:border-slate-700 shadow-2xl" onclick="event.stopPropagation()">
+                <div id="modalBanner" class="h-52 flex items-center justify-center text-white text-5xl relative">
+                    <button onclick="closeModal('projectModal')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/40 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                    <i id="modalIcon" class="fa-solid fa-globe"></i>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex justify-between mb-3"><span id="modalCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-500">Veb-sayt</span><span id="modalYear" class="text-xs text-slate-400">2026</span></div>
+                    <h3 id="modalTitle" class="text-2xl font-bold mb-3"></h3>
+                    <p id="modalDesc" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mb-6"></p>
+                    <div id="modalTechs" class="flex flex-wrap gap-2 mb-6"></div>
+                    <div class="flex justify-end gap-3">
+                        <button onclick="closeModal('projectModal')" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold">Yopish</button>
+                        <a href="#boglanish" onclick="closeModal('projectModal')" class="px-6 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Shunga o'xshash buyurtma</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KARTA ORQALI TO'LOV MODALI -->
+        <div id="paymentModal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto" onclick="closeModal('paymentModal', event)">
+            <div class="bg-white dark:bg-studio-cardDark rounded-3xl max-w-md w-full overflow-hidden border border-slate-200 dark:border-slate-700 shadow-2xl my-auto" onclick="event.stopPropagation()">
+                <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div><h3 class="font-bold text-lg leading-tight">Karta orqali to'lov</h3><p class="text-xs text-slate-400">Uzcard / Humo tezkor o'tkazma</p></div>
+                    </div>
+                    <button onclick="closeModal('paymentModal')" class="w-9 h-9 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800 text-white shadow-xl">
+                        <div class="flex justify-between mb-6"><span class="text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-white/15">UZCARD / HUMO</span><i class="fa-solid fa-wifi rotate-90 text-white/70"></i></div>
+                        <div class="mb-5"><div class="text-[11px] uppercase text-blue-200 mb-1">Karta raqami</div><div id="displayCardNumber" class="font-mono text-xl sm:text-2xl font-bold tracking-widest">8600 0000 0000 0000</div></div>
+                        <div class="flex items-end justify-between">
+                            <div><div class="text-[10px] uppercase text-blue-200">Karta egasi</div><div id="displayCardHolder" class="font-semibold text-sm uppercase">FARIZJON NORMURODOV</div></div>
+                            <button type="button" onclick="copyCardNumber()" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold flex items-center gap-1.5"><i class="fa-regular fa-copy"></i><span id="copyCardBtnText">Nusxalash</span></button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold uppercase text-slate-400">To'lov miqdori</label>
+                            <div class="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-xs font-semibold">
+                                <button type="button" id="currUzsBtn" onclick="switchPayCurrency('UZS')" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 text-blue-500">UZS</button>
+                                <button type="button" id="currUsdBtn" onclick="switchPayCurrency('USD')" class="px-2.5 py-1 rounded-md text-slate-400">USD</button>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="paymentAmountInput" value="2 304 000" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-studio-dark border border-slate-200 dark:border-slate-700 font-bold text-lg pr-16">
+                            <span id="paymentCurrencySuffix" class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">SO'M</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-2.5">
+                            <button type="button" onclick="syncCalcAmountToPayment()" class="text-xs px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-500 font-semibold">Kalkulyator narxi</button>
+                            <button type="button" onclick="setQuickPayAmount(500000, 40)" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 font-medium">Oldindan to'lov (500 ming)</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="confirmPaymentForAiOrder()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i><span>Pulni o'tkazdim — AI buyurtmani ochish</span>
+                    </button>
+                    <a id="telegramReceiptLink" href="https://t.me/Farizjon_001" target="_blank" rel="noopener noreferrer" onclick="prepareTelegramReceiptLink()" class="w-full py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-telegram text-lg"></i><span>Chekni Telegram orqali yuborish</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200">
+                <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></div>
+                <div><div class="font-bold text-sm" id="toastTitle"></div><div class="text-xs opacity-80" id="toastDesc"></div></div>
+            </div>
+        </div>
+
+        <script>
+            const $ = id => document.getElementById(id);
+            const OWNER_CARD_NUMBER = "8600 0000 0000 0000";
+            const OWNER_CARD_HOLDER = "FARIZJON NORMURODOV";
+            const OWNER_TELEGRAM_USERNAME = "Farizjon_001";
+
+            const projectsData = [
+                { id: 1, title: "Registon Travel — Turizm Platformasi", category: "web", categoryLabel: "Veb-sayt", year: "2026", gradient: "from-blue-600 to-indigo-700", icon: "fa-plane-departure", shortDesc: "Samarqand va Buxoro bo'ylab sayohat turlarini onlayn band qilish tizimi.", fullDesc: "Xorijiy va mahalliy sayyohlar uchun O'zbekistonning tarixiy shaharlari bo'ylab turlarni bron qilish, mehmonxonalarni tanlash va ko'p tilli veb-platforma.", techs: ["HTML5", "Tailwind CSS", "JavaScript", "Payme API"] },
+                { id: 2, title: "UzMarket — Elektron Tijorat Ilovasi", category: "design", categoryLabel: "UI/UX Dizayn", year: "2026", gradient: "from-purple-600 to-pink-600", icon: "fa-bag-shopping", shortDesc: "Zamonaviy marketpleys uchun to'liq UI/UX dizayn tizimi va prototip.", fullDesc: "Xarid jarayonini 3 bosqichda yakunlash uchun ishlab chiqilgan minimalist mobil va veb dizayn tizimi.", techs: ["Figma", "UI Kit", "Prototyping", "Design System"] },
+                { id: 3, title: "TezYetkaz — Telegram Savdo Boti", category: "bot", categoryLabel: "Telegram Bot", year: "2025", gradient: "from-sky-500 to-cyan-600", icon: "fa-robot", shortDesc: "Restoran va do'konlar uchun Telegram WebApp asosidagi buyurtma boti.", fullDesc: "Mijozlar Telegramdan chiqmasdan menyuni ko'rishi, geolokatsiya yuborishi va Click/Payme orqali to'lov qilishi mumkin bo'lgan Telegram Mini App.", techs: ["Node.js", "Telegram WebApp", "Click API", "PostgreSQL"] },
+                { id: 4, title: "EduSmart — Onlayn Ta'lim Platformasi", category: "web", categoryLabel: "Veb-sayt", year: "2025", gradient: "from-emerald-500 to-teal-700", icon: "fa-graduation-cap", shortDesc: "Video darslar, testlar va sertifikat beruvchi o'quv markaz sayti.", fullDesc: "O'quvchilar shaxsiy kabineti, avtomatik test tekshiruvi va QR-kodli sertifikat generatsiya qiluvchi ta'lim portali.", techs: ["React", "Tailwind CSS", "REST API"] },
+                { id: 5, title: "FinTrack — Shaxsiy Moliya Dizayni", category: "design", categoryLabel: "UI/UX Dizayn", year: "2025", gradient: "from-amber-500 to-orange-600", icon: "fa-chart-pie", shortDesc: "Kirim-chiqimlarni nazorat qiluvchi mobil ilova interfeysi.", fullDesc: "Kunlik xarajatlarni tahlil qilish va byudjet rejalashtirish uchun mobil ilova dizayni.", techs: ["Figma", "Mobile UX", "Charts"] },
+                { id: 6, title: "AvtoNazorat — CRM va Telegram Bot", category: "bot", categoryLabel: "Telegram Bot", year: "2026", gradient: "from-slate-700 to-slate-900", icon: "fa-car", shortDesc: "Avtoservis mijozlari uchun navbatga yozilish va eslatma boti.", fullDesc: "Avtoservis ustaxonalari uchun mijozlarni onlayn navbatga yozish va texnik ko'rik vaqtini eslatuvchi bot.", techs: ["Python", "Aiogram", "SQLite"] }
+            ];
+
+            let selectedBasePrice = 150, selectedBaseDays = 5, selectedTypeName = "Landing Page";
+            let currentPayCurrency = "UZS", latestCalcUsd = 180, latestCalcUzs = 2304000;
+            let lastGeneratedCode = "", isAiOrderPaid = false, toastTimeout = null;
+
+            document.addEventListener("DOMContentLoaded", () => {
+                renderProjects("all");
+                calculatePrice();
+                updateAiPaymentGateUI();
+                document.querySelectorAll(".counter").forEach(c => {
+                    const target = +c.dataset.target; let cur = 0;
+                    const t = setInterval(() => { c.textContent = ++cur; if (cur >= target) clearInterval(t); }, Math.max(Math.floor(1500 / target), 20));
+                });
+            });
+
+            function toggleTheme() {
+                const isDark = document.documentElement.classList.toggle("dark");
+                $("themeIcon").className = isDark ? "fa-solid fa-sun text-amber-400" : "fa-solid fa-moon text-indigo-600";
+            }
+            function toggleMobileMenu() { $("mobileMenu").classList.toggle("hidden"); }
+
+            function renderProjects(filter) {
+                const list = filter === "all" ? projectsData : projectsData.filter(p => p.category === filter);
+                $("projectsGrid").innerHTML = list.map(p => `
+                    <div onclick="openProjectModal(${p.id})" class="group rounded-3xl bg-white dark:bg-studio-cardDark border border-slate-200/80 dark:border-studio-borderDark overflow-hidden shadow-sm hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col cursor-pointer">
+                        <div class="h-48 bg-gradient-to-br ${p.gradient} flex items-center justify-center text-white text-5xl relative">
+                            <i class="fa-solid ${p.icon} group-hover:scale-110 transition-transform"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/30 text-xs font-semibold">${p.categoryLabel}</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div><h3 class="text-lg font-bold mb-2 group-hover:text-blue-500">${p.title}</h3><p class="text-sm text-slate-600 dark:text-slate-400 mb-4">${p.shortDesc}</p></div>
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <div class="flex gap-1.5">${p.techs.slice(0,2).map(t => `<span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 font-medium">${t}</span>`).join("")}</div>
+                                <span class="text-xs font-semibold text-blue-500">Batafsil <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>`).join("");
+            }
+
+            function filterProjects(cat, btn) {
+                document.querySelectorAll(".filter-btn").forEach(b => b.className = "filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-studio-cardDark border border-slate-200 dark:border-slate-800");
+                btn.className = "filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm";
+                renderProjects(cat);
+            }
+
+            function openProjectModal(id) {
+                const p = projectsData.find(x => x.id === id); if (!p) return;
+                $("modalBanner").className = `h-52 bg-gradient-to-br ${p.gradient} flex items-center justify-center text-white text-6xl relative`;
+                $("modalIcon").className = `fa-solid ${p.icon}`;
+                $("modalCategory").textContent = p.categoryLabel; $("modalYear").textContent = p.year;
+                $("modalTitle").textContent = p.title; $("modalDesc").textContent = p.fullDesc;
+                $("modalTechs").innerHTML = p.techs.map(t => `<span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">${t}</span>`).join("");
+                $("projectModal").classList.replace("hidden", "flex");
+            }
+
+            function closeModal(id, e) {
+                if (e && e.target !== e.currentTarget) return;
+                $(id).classList.replace("flex", "hidden");
+            }
+
+            function selectProjectType(price, days, btn) {
+                selectedBasePrice = price; selectedBaseDays = days; selectedTypeName = btn.querySelector("div").textContent;
+                document.querySelectorAll(".type-card").forEach(c => c.className = "type-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 transition-all");
+                btn.className = "type-card text-left p-4 rounded-2xl border-2 border-blue-600 bg-blue-500/5 transition-all";
+                calculatePrice();
+            }
+
+            function calculatePrice() {
+                const pages = parseInt($("pagesRange")?.value || "1", 10);
+                if ($("pagesCountLabel")) $("pagesCountLabel").textContent = pages;
+                const extras = ($("optAdmin")?.checked ? 100 : 0) + ($("optSeo")?.checked ? 70 : 0) + ($("optTelegram")?.checked ? 60 : 0);
+                const extraDays = ($("optAdmin")?.checked ? 3 : 0) + ($("optSeo")?.checked ? 1 : 0) + ($("optTelegram")?.checked ? 1 : 0);
+                latestCalcUsd = selectedBasePrice + (pages - 1) * 15 + extras;
+                latestCalcUzs = latestCalcUsd * 12800;
+                if ($("totalUsd")) $("totalUsd").textContent = `$${latestCalcUsd}`;
+                if ($("totalUzs")) $("totalUzs").textContent = `≈ ${latestCalcUzs.toLocaleString("ru-RU")} so'm`;
+                if ($("summaryType")) $("summaryType").textContent = selectedTypeName;
+                if ($("summaryDays")) $("summaryDays").textContent = `${selectedBaseDays + Math.floor((pages - 1) / 3) + extraDays} ish kuni`;
+            }
+
+            function applyCalcToOrderForm() {
+                $("clientMessage").value = `Assalomu alaykum! Kalkulyator bo'yicha buyurtma:\n• Turi: ${selectedTypeName}\n• Sahifalar: ${$("pagesRange").value} ta\n• Narx: $${latestCalcUsd}`;
+                $("boglanish").scrollIntoView({ behavior: "smooth" });
+                showToast("Formaga o'tkazildi", "Ism va raqamingizni kiriting.");
+            }
+
+            function handleOrderSubmit(e) {
+                e.preventDefault();
+                showToast(`Rahmat, ${$("clientName").value.trim()}!`, "Buyurtmangiz qabul qilindi.");
+                $("postOrderPaymentBanner").classList.remove("hidden");
+                $("contactForm").reset();
+            }
+
+            function openPaymentModal(sync = false) {
+                $("displayCardNumber").textContent = OWNER_CARD_NUMBER;
+                $("displayCardHolder").textContent = OWNER_CARD_HOLDER;
+                if (sync) syncCalcAmountToPayment();
+                $("paymentModal").classList.replace("hidden", "flex");
+            }
+
+            function copyTextFallback(txt) {
+                const t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0";
+                document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch {} document.body.removeChild(t);
+            }
+
+            function copyCardNumber() {
+                copyTextFallback(OWNER_CARD_NUMBER.replace(/\s+/g, ""));
+                $("copyCardBtnText").textContent = "Nusxalandi!";
+                showToast("Nusxalandi!", `Karta raqami (${OWNER_CARD_NUMBER}) nusxalandi.`);
+                setTimeout(() => $("copyCardBtnText").textContent = "Nusxalash", 2200);
+            }
+
+            function switchPayCurrency(curr) {
+                currentPayCurrency = curr;
+                $("currUzsBtn").className = curr === "UZS" ? "px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 text-blue-500" : "px-2.5 py-1 rounded-md text-slate-400";
+                $("currUsdBtn").className = curr === "USD" ? "px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 text-blue-500" : "px-2.5 py-1 rounded-md text-slate-400";
+                $("paymentCurrencySuffix").textContent = curr === "UZS" ? "SO'M" : "USD";
+                syncCalcAmountToPayment();
+            }
+
+            function syncCalcAmountToPayment() {
+                $("paymentAmountInput").value = currentPayCurrency === "UZS" ? latestCalcUzs.toLocaleString("ru-RU") : String(latestCalcUsd);
+            }
+            function setQuickPayAmount(uzs, usd) {
+                $("paymentAmountInput").value = currentPayCurrency === "UZS" ? uzs.toLocaleString("ru-RU") : String(usd);
+            }
+            function prepareTelegramReceiptLink() {
+                const amt = $("paymentAmountInput").value.trim();
+                const msg = encodeURIComponent(`Assalomu alaykum! ${OWNER_CARD_HOLDER} kartasiga ${amt} ${currentPayCurrency} to'lov qildim. Chekni yuboryapman.`);
+                $("telegramReceiptLink").href = `https://t.me/${OWNER_TELEGRAM_USERNAME.replace(/^@/, "")}?text=${msg}`;
+            }
+
+            function updateAiPaymentGateUI() {
+                const banner = $("aiPaymentStatusBanner"), btn = $("aiBuildOrderBtn");
+                if (isAiOrderPaid) {
+                    banner.className = "p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-xs flex items-center justify-between gap-3";
+                    $("aiPaymentStatusText").innerHTML = `<i class="fa-solid fa-circle-check"></i><span>To'lov tasdiqlandi — AI Buyurtma faol</span>`;
+                    $("aiPaymentStatusSub").textContent = "Endi buyurtmani yozib, tayyor kod va jonli ko'rinishni olishingiz mumkin.";
+                    btn.innerHTML = `<i class="fa-solid fa-bolt"></i><span>Buyurtmani AI orqali tayyorlash</span>`;
+                } else {
+                    banner.className = "p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs flex items-center justify-between gap-3";
+                    $("aiPaymentStatusText").innerHTML = `<i class="fa-solid fa-lock text-amber-500"></i><span>AI Buyurtma — Pullik (To'lov kutilmoqda)</span>`;
+                    $("aiPaymentStatusSub").textContent = "Avval karta orqali to'lov qiling va \"Pulni o'tkazdim\" tugmasini bosing.";
+                    btn.innerHTML = `<i class="fa-solid fa-lock"></i><span>Buyurtmani AI orqali tayyorlash (To'lovdan so'ng)</span>`;
+                }
+            }
+
+            function confirmPaymentForAiOrder() {
+                isAiOrderPaid = true;
+                updateAiPaymentGateUI();
+                closeModal("paymentModal");
+                showToast("To'lov tasdiqlandi!", "AI Buyurtma foydalanishga ochildi!");
+            }
+
+            function fillAiOrderExample(txt) { $("aiOrderPrompt").value = txt; $("aiOrderPrompt").focus(); }
+
+            function buildLocalStarterTemplate(promptText) {
+                const t = promptText.slice(0, 48).replace(/</g, "&lt;").replace(/>/g, "&gt;") || "Yangi Loyiha";
+                return `<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>${t}</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="bg-slate-950 text-white min-h-screen flex flex-col justify-between"><header class="border-b border-slate-800 px-6 py-4 flex justify-between items-center"><span class="font-bold text-blue-400">${t}</span><a href="#f" class="px-4 py-2 rounded-xl bg-blue-600 text-sm font-semibold">Buyurtma</a></header><main class="max-w-xl mx-auto px-6 py-12 text-center"><h1 class="text-3xl font-extrabold mb-3">${t}</h1><p class="text-slate-300 mb-6">Buyurtma asosida tayyorlangan sahifa.</p><form id="f" onsubmit="event.preventDefault();n.textContent=i.value&&p.value?'Rahmat, '+i.value+'! Buyurtma qabul qilindi.':'Ism va telefon kiriting.'" class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3"><input id="i" placeholder="Ismingiz" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm"/><input id="p" placeholder="Telefon (+998...)" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm"/><button class="w-full py-2.5 rounded-xl bg-emerald-600 font-bold text-sm">Yuborish</button><p id="n" class="text-xs text-emerald-400"></p></form></main><footer class="text-center text-xs text-slate-500 py-4 border-t border-slate-900">Samarqand Digital Studio</footer></body></html>`;
+            }
+
+            async function generateAiOrderFulfillment() {
+                if (!isAiOrderPaid) return showToast("To'lov talab qilinadi", "Avval karta orqali to'lov qiling."), openPaymentModal(true);
+                const promptEl = $("aiOrderPrompt"), btn = $("aiBuildOrderBtn"), summaryBox = $("aiOrderSummaryBox"), codeBlock = $("aiGeneratedCodeBlock");
+                const orderText = promptEl.value.trim();
+                if (!orderText) return showToast("Matn kiriting", "Avval buyurtma matnini yozing."), promptEl.focus();
+
+                btn.disabled = true; const prevBtn = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Tayyorlanmoqda...</span>`;
+                summaryBox.innerHTML = `<span class="text-purple-500 font-semibold">Loyiha va kod yozilmoqda...</span>`;
+
+                const fallbackCode = buildLocalStarterTemplate(orderText);
+                const fallbackSummary = `<strong>Reja:</strong> "${orderText.slice(0, 90)}" uchun moslashuvchan sayt va buyurtma formasi tayyorlandi (3–7 kun, $180–$350).`;
+                const renderOut = (code, sum, t1, t2) => {
+                    lastGeneratedCode = code; summaryBox.innerHTML = sum; codeBlock.textContent = code;
+                    $("aiLivePreviewFrame").srcdoc = code; showToast(t1, t2);
+                };
+
+                try {
+                    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `Mijoz buyurtmasi: "${orderText}". O'zbek tilida reja/narx va bitta HTML kod bloki (\`\`\`html ... \`\`\`) yoz.` }] }] })
+                    });
+                    if (!res.ok) throw 0;
+                    const aiText = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    const m = aiText.match(/```(?:html)?\s*([\s\S]*?)```/i);
+                    renderOut(m ? m[1].trim() : fallbackCode, aiText.replace(/```[\s\S]*?```/g, "").trim().replace(/\n/g, "<br>") || fallbackSummary, "Buyurtma tayyor!", "AI loyiha rejasi va kodi yaratildi.");
+                } catch {
+                    renderOut(fallbackCode, fallbackSummary, "Shablon tayyorlandi", "Dastlabki kod va ko'rinish yaratildi.");
+                } finally {
+                    btn.disabled = false; btn.innerHTML = prevBtn;
+                }
+            }
+
+            function copyGeneratedOrderCode() {
+                copyTextFallback(lastGeneratedCode || $("aiGeneratedCodeBlock").textContent);
+                $("copyAiCodeBtnText").textContent = "Nusxalandi!";
+                showToast("Kod nusxalandi", "Tayyorlangan kod xotiraga olindi.");
+                setTimeout(() => $("copyAiCodeBtnText").textContent = "Kodni nusxalash", 2200);
+            }
+
+            function sendAiOrderToContactForm() {
+                const val = $("aiOrderPrompt").value.trim();
+                $("clientMessage").value = val ? `AI Buyurtma Yordamchisi orqali buyurtma:\n${val}` : "AI Buyurtma Yordamchisi orqali loyiha buyurtma qilmoqchiman.";
+                $("boglanish").scrollIntoView({ behavior: "smooth" });
+                showToast("Formaga o'tkazildi", "Endi aloqa ma'lumotlaringizni yuboring.");
+            }
+
+            function showToast(title, desc) {
+                $("toastTitle").textContent = title; $("toastDesc").textContent = desc;
+                $("toast").classList.remove("translate-y-20", "opacity-0");
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => $("toast").classList.add("translate-y-20", "opacity-0"), 3500);
+            }
+        </script>
+    </body>
+    </html>
